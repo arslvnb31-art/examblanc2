@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Arslane Ben Jebalia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #fff;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            transition: color 0.3s ease;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+            .logo h2 {
+                color: var(--primary-color);
+            }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+            .nav-menu a {
+                text-decoration: none;
+                color: var(--text-color);
+                font-weight: 500;
+            }
+
+                .nav-menu a:hover {
+                    color: var(--primary-color);
+                }
+
+        /* ACCUEIL */
+
+        .hero {
+            background: linear-gradient( 135deg, var(--primary-color), var(--secondary-color) );
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 40px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                opacity: 0.9;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+                opacity: 0.9;
+            }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* BOUTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+            .btn.primary {
+                background: var(--accent-color);
+                color: var(--white);
+            }
+
+                .btn.primary:hover {
+                    background: #c0392b;
+                    transform: translateY(-2px);
+                }
+
+            .btn.secondary {
+                background: transparent;
+                color: var(--white);
+                border: 2px solid var(--white);
+            }
+
+                .btn.secondary:hover {
+                    background: var(--white);
+                    color: var(--primary-color);
+                }
+
+        /* SECTIONS */
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+            .section-title::after {
+                content: "";
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 3px;
+                background: var(--primary-color);
+            }
+
+        /* À PROPOS */
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+            .about-text h3:first-child {
+                margin-top: 0;
+            }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-info {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+            .about-info h3 {
+                margin-bottom: 1.5rem;
+                color: var(--secondary-color);
+            }
+
+            .about-info ul {
+                list-style: none;
+            }
+
+            .about-info li {
+                position: relative;
+                padding-left: 1rem;
+                margin-bottom: 0.8rem;
+                overflow-wrap: anywhere;
+            }
+
+                .about-info li::before {
+                    content: "▶";
+                    position: absolute;
+                    left: 0;
+                    color: var(--primary-color);
+                    font-size: 0.7rem;
+                    top: 5px;
+                }
+
+        /* PROJETS */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            min-width: 0;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .project-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+            .project-content h3 {
+                margin-bottom: 1rem;
+                color: var(--secondary-color);
+            }
+
+            .project-content p {
+                margin-bottom: 1.5rem;
+                color: #666;
+            }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+            .project-tech span {
+                background: var(--primary-color);
+                color: var(--white);
+                padding: 0.4rem 0.9rem;
+                border-radius: 20px;
+                font-size: 0.85rem;
+            }
+
+        /* IMAGES DES PROJETS */
+
+        .project-preview {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 240px;
+            object-fit: contain;
+            object-position: center;
+            padding: 12px;
+            box-sizing: border-box;
+            background: var(--light-bg);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        /* COMPÉTENCES */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .skill-card {
+            min-width: 0;
+            min-height: 135px;
+            background: var(--white);
+            border: 1px solid #e8edf2;
+            border-radius: 12px;
+            padding: 22px 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .skill-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            }
+
+            .skill-card i {
+                font-size: 42px;
+                line-height: 1;
+            }
+
+            .skill-card span {
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: var(--secondary-color);
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
+
+        /* VEILLE TECHNOLOGIQUE */
+
+        .veille-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .veille-main {
+            min-width: 0;
+        }
+
+        .veille-intro-title {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .veille-intro {
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .veille-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin: 25px 0 35px;
+        }
+
+        .veille-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: var(--white);
+            padding: 25px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .veille-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            }
+
+        .veille-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf4fc;
+            color: var(--primary-color);
+            border-radius: 12px;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .veille-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .veille-card p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .veille-tag {
+            display: inline-block;
+            margin-top: auto;
+            padding: 6px 12px;
+            background: #eaf4fc;
+            color: #2471a3;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .veille-analysis {
+            margin-top: 35px;
+            padding: 25px;
+            background: var(--white);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+            .veille-analysis h3 {
+                color: var(--secondary-color);
+                margin-bottom: 12px;
+            }
+
+            .veille-analysis p {
+                line-height: 1.8;
+            }
+
+        .veille-alerts {
+            margin-top: 35px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+            .veille-alerts h3 {
+                color: var(--primary-color);
+                margin-bottom: 12px;
+            }
+
+            .veille-alerts p {
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
+
+            .veille-alerts h4 {
+                color: var(--secondary-color);
+                margin: 22px 0 10px;
+            }
+
+        .veille-automation-steps {
+            padding-left: 1.4rem;
+            margin: 12px 0 24px;
+            line-height: 1.8;
+        }
+
+            .veille-automation-steps li {
+                margin-bottom: 8px;
+            }
+
+        .veille-alerts-proof {
+            margin: 25px 0;
+            padding: 20px;
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+            .veille-alerts-proof figure {
+                width: 100%;
+                max-width: 100%;
+                margin: 16px 0;
+                box-sizing: border-box;
+            }
+
+        .veille-proof-image {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 280px;
+            object-fit: contain;
+            margin: 15px auto 8px;
+            border: 1px solid #dfe3e8;
+            border-radius: 8px;
+            background: #fff;
+            box-sizing: border-box;
+        }
+
+        .veille-alerts-proof figcaption {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+        }
+
+        /* CONTACT */
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-info > p {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            overflow-wrap: anywhere;
+        }
+
+            .contact-item i {
+                color: var(--primary-color);
+                width: 20px;
+                flex-shrink: 0;
+            }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 1rem;
+                border: 2px solid #e1e8ed;
+                border-radius: 5px;
+                font-size: 1rem;
+                font-family: inherit;
+                transition: border-color 0.3s ease;
+            }
+
+            .form-group textarea {
+                resize: vertical;
+            }
+
+                .form-group input:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        .form-note {
+            margin-top: 12px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* PIED DE PAGE */
+
+        .footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* TABLETTES */
+
+        @media (max-width: 1000px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 0.8rem;
+            }
+
+                .nav-menu a {
+                    font-size: 0.9rem;
+                }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .veille-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+                .veille-layout > .about-info {
+                    max-width: 100%;
+                }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILES */
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .nav-menu {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.6rem 1rem;
+            }
+
+                .nav-menu a {
+                    font-size: 0.85rem;
+                }
+
+            .hero {
+                padding-top: 150px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .skill-card {
+                min-height: 120px;
+                padding: 18px 8px;
+            }
+
+                .skill-card i {
+                    font-size: 36px;
+                }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .veille-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+                .hero-buttons .btn {
+                    width: 100%;
+                    max-width: 280px;
+                }
+        }
+
+        /* PETITS TÉLÉPHONES */
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .nav-container {
+                padding: 0.8rem;
+            }
+
+            .nav-menu {
+                gap: 0.5rem 0.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .veille-card,
+            .veille-analysis,
+            .about-info,
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">
+                <h2>Arslane</h2>
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#competences">Compétences</a></li>
+                    <li><a href="#veille">Veille technologique</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Accueil -->
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h1>Arslane Ben Jebalia</h1>
+                <h2>Étudiant en BTS SIO SLAM</h2>
+                <p>Développement web, programmation et informatique.</p>
+
+                <div class="hero-buttons">
+                    <a href="#projets" class="btn primary">
+                        Découvrir mes projets
+                    </a>
+
+                    <a href="#contact" class="btn secondary">
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- À propos -->
+        <section id="apropos" class="section">
+            <div class="container">
+                <h2 class="section-title">À propos de moi</h2>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Mon parcours</h3>
+
+                        <p>
+                            Je suis étudiant en BTS SIO, option SLAM
+                            (Solutions Logicielles et Applications Métiers).
+                            Je m'intéresse au développement informatique,
+                            à la programmation et à la création d'applications.
+                        </p>
+
+                        <h3>Mon objectif</h3>
+
+                        <p>
+                            Développer mes compétences techniques, réaliser
+                            des projets concrets et apprendre à concevoir
+                            des applications fiables, utiles et sécurisées.
+                        </p>
+                    </div>
+
+                    <aside class="about-info">
+                        <h3>Informations</h3>
+
+                        <ul>
+                            <li><strong>Formation :</strong> BTS SIO</li>
+                            <li><strong>Option :</strong> SLAM</li>
+                            <li><strong>Domaine :</strong> Informatique</li>
+                            <li><strong>Objectif :</strong> Développement logiciel</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projets -->
+        <section id="projets" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Mes projets</h2>
+
+                <div class="projects-grid">
+
+                    <!-- Jeu des allumettes en Python -->
+                    <article class="project-card">
+                        <div class="project-content">
+                            <h3>Jeu des allumettes</h3>
+
+                            <p>
+                                Création d'un jeu des allumettes en Python.
+                                Le joueur retire des allumettes à tour de rôle
+                                selon les règles du jeu. Ce projet m'a permis
+                                de travailler sur les conditions, les boucles
+                                et la logique de programmation.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>Python</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Site e-commerce -->
+                    <article class="project-card">
+                        <img src="images/photo-ecommerce.png"
+                             alt="Capture d'écran du site e-commerce Arsenal Store"
+                             class="project-preview">
+
+                        <div class="project-content">
+                            <h3>Site e-commerce</h3>
+
+                            <p>
+                                Création de mon site e-commerce où sont
+                                proposés des produits de l'équipe Arsenal.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>Programmation</span>
+                                <span>SQL</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Convertisseur -->
+                    <article class="project-card">
+                        <div class="project-content">
+                            <h3>Convertisseur</h3>
+
+                            <p>
+                                Création d'un convertisseur de données.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>Calculs</span>
+                                <span>C#</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Compétences -->
+        <section id="competences" class="section">
+            <div class="container">
+                <h2 class="section-title">Mes compétences</h2>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                        <span>HTML</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                        <span>CSS</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-php-plain colored" aria-hidden="true"></i>
+                        <span>PHP</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-csharp-plain colored" aria-hidden="true"></i>
+                        <span>C#</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+                        <span>MySQL / SQL</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-python-plain colored" aria-hidden="true"></i>
+                        <span>Python</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-github-original" aria-hidden="true"></i>
+                        <span>GitHub</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+                        <span>Visual Studio Code</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>
+                        <span>Bootstrap</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Veille technologique -->
+        <section id="veille" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Veille technologique</h2>
+
+                <div class="veille-layout">
+                    <div class="veille-main">
+
+                        <h3 class="veille-intro-title">
+                            Les attaques informatiques les plus courantes
+                        </h3>
+
+                        <p class="veille-intro">
+                            Dans le cadre de mon BTS SIO SLAM, je m'intéresse
+                            aux principales attaques informatiques, à leurs
+                            conséquences et aux moyens de protéger les applications web.
+                        </p>
+
+                        <!-- Cartes des attaques -->
+                        <div class="veille-grid">
+
+                            <article class="veille-card">
+                                <div class="veille-icon">
+                                    <i class="fas fa-envelope-open-text"></i>
+                                </div>
+
+                                <h3>1. Le Phishing</h3>
+
+                                <p>
+                                    Le phishing, ou hameçonnage, consiste à tromper
+                                    une personne avec un faux e-mail ou un faux site
+                                    web afin de voler ses identifiants ou ses
+                                    informations personnelles.
+                                </p>
+
+                                <div class="veille-tag">Vol d'informations</div>
+                            </article>
+
+                            <article class="veille-card">
+                                <div class="veille-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+
+                                <h3>2. Le Ransomware</h3>
+
+                                <p>
+                                    Un ransomware est un logiciel malveillant qui
+                                    chiffre des fichiers ou bloque l'accès à un
+                                    système afin d'exiger une rançon.
+                                </p>
+
+                                <div class="veille-tag">Blocage des données</div>
+                            </article>
+
+                            <article class="veille-card">
+                                <div class="veille-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+
+                                <h3>3. L'injection SQL</h3>
+
+                                <p>
+                                    L'injection SQL exploite des entrées utilisateur
+                                    mal sécurisées pour manipuler les requêtes
+                                    adressées à une base de données.
+                                </p>
+
+                                <div class="veille-tag">
+                                    Sécurité des bases de données
+                                </div>
+                            </article>
+
+                            <article class="veille-card">
+                                <div class="veille-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+
+                                <h3>4. Les attaques XSS</h3>
+
+                                <p>
+                                    Une attaque XSS consiste à injecter un script
+                                    malveillant dans une page web consultée par
+                                    d'autres utilisateurs.
+                                </p>
+
+                                <div class="veille-tag">
+                                    Sécurité des applications web
+                                </div>
+                            </article>
+
+                        </div>
+
+                        <!-- Analyse personnelle -->
+                        <div class="veille-analysis">
+                            <h3>Mon analyse personnelle</h3>
+
+                            <p>
+                                Comprendre ces attaques me permet d'adopter de
+                                bonnes pratiques de développement sécurisé.
+                                En tant que futur développeur, je dois notamment
+                                protéger les entrées utilisateur, sécuriser les
+                                requêtes SQL et vérifier les données affichées
+                                dans les pages web.
+                            </p>
+                        </div>
+
+                        <!-- Automatisation Google Alerts -->
+                        <div class="veille-alerts">
+
+                            <h3>Automatisation de ma veille technologique</h3>
+
+                            <p>
+                                Pour automatiser ma veille technologique, j'utilise
+                                <strong>Google Alerts</strong>. J'ai configuré des alertes
+                                avec des mots-clés liés à la cybersécurité afin de recevoir
+                                automatiquement par e-mail les nouveaux contenus publiés.
+                                Cela me permet de suivre l'actualité sans effectuer
+                                manuellement une recherche chaque jour.
+                            </p>
+
+                            <h4>Fonctionnement de l'automatisation</h4>
+
+                            <ol class="veille-automation-steps">
+                                <li>
+                                    Je choisis des mots-clés en rapport avec mon thème,
+                                    par exemple : cybersécurité, phishing ou attaques informatiques.
+                                </li>
+
+                                <li>
+                                    Je crée une alerte sur Google Alerts et je renseigne
+                                    mon adresse e-mail.
+                                </li>
+
+                                <li>
+                                    Google Alerts surveille les nouvelles publications
+                                    correspondant à ces mots-clés.
+                                </li>
+
+                                <li>
+                                    Je reçois automatiquement les résultats par e-mail
+                                    selon la fréquence choisie.
+                                </li>
+
+                                <li>
+                                    Je consulte les articles reçus et je sélectionne
+                                    les informations utiles pour ma veille.
+                                </li>
+                            </ol>
+
+                            <!-- Preuve de l'automatisation -->
+                            <div class="veille-alerts-proof">
+
+                                <h4>Preuve de l'automatisation</h4>
+
+                                <p>
+                                    La capture d'écran ci-dessous montre mes alertes
+                                    Google configurées. Elle permet de prouver que
+                                    l'automatisation de ma veille est mise en place.
+                                </p>
+
+                                <figure>
+                                    <img src="images/veille.jpg"
+                                         alt="Capture d'écran de mes alertes Google configurées"
+                                         class="veille-proof-image">
+
+                                    <figcaption>
+                                        Mes quatre alertes Google Alerts :
+                                        attaque XSS, injection SQL, phishing et ransomware.
+                                    </figcaption>
+                                </figure>
+
+                            </div>
+
+                            <a href="https://www.google.com/alerts"
+                               class="btn primary"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <i class="fab fa-google"></i>
+                                Configurer Google Alerts
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- Informations sur la veille -->
+                    <aside class="about-info">
+                        <h3>Informations</h3>
+
+                        <ul>
+                            <li><strong>Thème :</strong> Attaques informatiques</li>
+                            <li><strong>Période :</strong> 2025-2026</li>
+                            <li><strong>Formation :</strong> BTS SIO SLAM</li>
+                            <li><strong>Objectif :</strong> Comprendre les menaces web</li>
+                        </ul>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Me contacter</h2>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Restons en contact</h3>
+
+                        <p>
+                            Pour toute question concernant mon parcours
+                            ou mes projets, tu peux me contacter.
+                        </p>
+
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Ton adresse e-mail</span>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>BTS SIO SLAM</span>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" action="#" method="post">
+                        <div class="form-group">
+                            <input type="text"
+                                   name="nom"
+                                   placeholder="Ton nom"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email"
+                                   name="email"
+                                   placeholder="Ton adresse e-mail"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea name="message"
+                                      rows="5"
+                                      placeholder="Ton message"
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn primary">
+                            Envoyer
+                        </button>
+
+                        <p class="form-note">
+                            Le formulaire nécessite un service côté serveur
+                            pour envoyer réellement les messages.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                &copy; 2026 Arslane Ben Jebalia - Portfolio BTS SIO SLAM
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
